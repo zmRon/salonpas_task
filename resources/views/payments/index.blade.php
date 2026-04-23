@@ -1,0 +1,53 @@
+<x-app-layout>
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 border-b">
+                    <h2 class="text-2xl font-bold">Payments</h2>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Customer</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Service</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Method</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($payments as $payment)
+                            <tr>
+                                <td class="px-6 py-4">{{ $payment->created_at->format('M d, Y') }}</td>
+                                <td class="px-6 py-4">{{ $payment->appointment->customer_name }}</td>
+                                <td class="px-6 py-4">{{ $payment->appointment->service->name }}</td>
+                                <td class="px-6 py-4">₱{{ number_format($payment->amount, 2) }}</td>
+                                <td class="px-6 py-4">{{ ucfirst($payment->payment_method) }}</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-1 rounded text-xs bg-green-100 text-green-800">
+                                        {{ ucfirst($payment->payment_status) }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <a href="{{ route('payments.show', $payment) }}" class="text-blue-600 hover:text-blue-900">View</a>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="7" class="px-6 py-4 text-center text-gray-500">No payments recorded yet.</td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-6">
+                    {{ $payments->links() }}
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
